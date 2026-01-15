@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNews - Portal Teknologi</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #0f62fe;
+            padding: 15px 40px;
+            color: white;
+        }
+
+        .navbar .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .navbar nav a {
+            margin-left: 20px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .navbar nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* HERO */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80') center/cover;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            position: relative;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.45);
+        }
+
+        .hero > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 { font-size: 40px; }
+
+        /* NEWS GRID */
+        .news-container { padding: 40px; }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .news-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .news-card img {
+            width: 100%;
+            border-radius: 8px;
+        }
+
+        .news-card h3 { margin: 10px 0; }
+
+        /* CONTENT SECTIONS */
+        section { padding: 40px; }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            max-width: 350px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            margin-bottom: 15px;
+            padding: 12px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .contact-form button {
+            padding: 12px;
+            background: #0f62fe;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #0f62fe;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        h1, h2 { color: #0f62fe; }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">TechNews</div>
+        <nav>
+            <a href="#beranda">Beranda</a>
+            <a href="#tentang">Tentang</a>
+            <a href="#berita">Berita</a>
+            <a href="#kontak">Kontak</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section id="beranda" class="hero">
+        <h1>Portal Teknologi Terupdate</h1>
+        <p>Dapatkan berita teknologi terbaru, review gadget, dan info terkini setiap hari.</p>
+    </section>
+
+    <!-- BERITA -->
+    <section id="berita" class="news-container">
+        <h2>Berita Terbaru</h2>
+
+        <div class="news-grid">
+
+            <!-- AI -->
+            <div class="news-card">
+                <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80" alt="AI">
+                <h3>Kecerdasan Buatan Generasi Baru</h3>
+                <p>AI semakin berkembang hingga mampu menghasilkan ide dan solusi kompleks layaknya manusia.</p>
+            </div>
+
+            <!-- Robotik -->
+            <div class="news-card">
+                <img src="https://images.unsplash.com/photo-1581091215367-1fde9f7f4abc?auto=format&fit=crop&w=800&q=80" alt="Robotik">
+                <h3>Robotik Modern Makin Canggih</h3>
+                <p>Teknologi robotik kini digunakan dalam industri, rumah tangga, dan kesehatan.</p>
+            </div>
+
+            <!-- 5G -->
+            <div class="news-card">
+                <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80" alt="5G">
+                <h3>Teknologi 5G Meluas di Asia</h3>
+                <p>Kecepatan internet 5G meningkatkan komunikasi, IoT, dan perkembangan smart city.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- TENTANG -->
+    <section id="tentang">
+        <h1>Tentang Kami</h1>
+        <p>TechNews adalah portal berita teknologi yang menyediakan informasi terbaru seputar gadget, komputer, AI, robotik, dan inovasi digital lainnya.</p>
+    </section>
+
+    <!-- KONTAK -->
+    <section id="kontak">
+        <h1>Kontak Kami</h1>
+        <form class="contact-form">
+            <input type="text" placeholder="Nama" required>
+            <input type="email" placeholder="Email" required>
+            <textarea rows="5" placeholder="Pesan Anda" required></textarea>
+            <button type="submit">Kirim</button>
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2025 TechNews | Portal Teknologi Terupdate</p>
+    </footer>
+
+</body>
+</html>
